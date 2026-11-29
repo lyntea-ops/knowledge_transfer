@@ -1,0 +1,16 @@
+# --- Access/LDAPOperationStatistics on all rm17sdla1-ns-dbaccess
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbaccess --measurementid LDAPOperationStatistics
+# --- Access/LDAPErrorStatistics on all rm17sdla1-ns-dbaccess
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbaccess --measurementid LDAPErrorStatistics
+# --- Access/BasicResourceUtilization on all rm17sdla1-ns-dbaccess
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbaccess --measurementid BasicResourceUtilization
+# --- Access/LDAPOperationStatistics on all rm17sdla1-ns-dbaccess
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbaccess --measurementid LoadManagementStatistics
+
+# --- Access/LDAPOperationStatistics on all rm17sdla1-ns-dbstorage
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbstorage --measurementid LoadManagementStatistics
+# --- Access/LDAPErrorStatistics on all rm17sdla1-ns-dbstorage
+--namespace rm17sdla1-ns --cnftype SDL --podtype dbstorage --measurementid BasicResourceUtilization
+
+
+

@@ -1,0 +1,1 @@
+--namespace rm17sdla1-ns --cnftype SDLA --pod rm17sdla1-pm-processor-66b85d5867-d4l7l --counterid CPU.Used

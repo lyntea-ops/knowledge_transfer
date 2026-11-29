@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pmcounter-reports-pvc
+  namespace: rm17sdla1-ns
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: block-regular
+  resources:
+    requests:
+      storage: 1Gi

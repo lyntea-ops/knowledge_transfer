@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pmcounter-fast-job
+  namespace: rm17sdla1-ns
+spec:
+  template:
+    metadata:
+      labels:
+        app: pp
+    spec:
+      serviceAccountName: pmcounter-sa
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: pmcounter
+        image: artifactory.devops.telekom.de/ndl-docker/pmcounter:v4
+        imagePullPolicy: IfNotPresent
+        command: ["python3", "/app/pmcounter.py"]
+        args: [
+          "--namespace", "rm17sdla1-ns",
+          # Read counters.txt from the mounted ConfigMap at /config
+          "--file", "/config/counters.txt", 
+          "--period", "60", 
+          "--workers", "40", 
+          "--use-driver",
+          "--log-dir", "/reports",
+          "--retention-days", "7",
+          "--topology-max-age", "600",
+          "--tz-offset", "2"
+        ]
+        volumeMounts:
+        - name: config-volume
+          mountPath: /config
+        - name: script-volume
+          mountPath: /app/pmcounter.py
+          subPath: pmcounter.py
+        - name: report-storage
+          mountPath: /reports
+      restartPolicy: Never
+      volumes:
+      # Mount configuration
+      - name: config-volume
+        configMap:
+          name: pmcounter-config
+      # Mount Python script
+      - name: script-volume
+        configMap:
+          name: pmcounter-script
+      # Mount report storage PVC
+      - name: report-storage
+        persistentVolumeClaim:
+          claimName: pmcounter-reports-pvc
