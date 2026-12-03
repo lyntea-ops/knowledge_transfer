@@ -9,6 +9,7 @@ subjectAltName = IP.1:10.67.25.135,DNS.1:pcrpgw.qd4ls.com
 EOF
 ```
 2.Create extension file used for signing the client certificate. The IP.1, DNS.1 should be set as client IP and FQDN.
+```
 cat > client.ext <<EOF
 authorityKeyIdentifier = keyid,issuer
 basicConstraints= CA:FALSE
@@ -16,14 +17,16 @@ keyUsage = digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
 extendedKeyUsage = serverAuth,clientAuth
 subjectAltName = IP.1:10.67.23.173,DNS.1:pgwclient.qd4ls.com
 EOF
-Generate the certificate request file for server certificate.
-3.
+```
+3.Generate the certificate request file for server certificate.
+```
 openssl req -out server_pgwcitm.csr -new -newkey rsa:2048 -keyout server_pgwcitm.key -subj "/CN=pcrpgw.qd4ls.com/OU=CNS/O=Nokia/L=Qingdao/ST=Shangdong/C=CN" -nodes
-Sign the server certificate with the ca.crt and ca.key used during SDL,PGW,SDLA deployment.
-4.
+```
+4.Sign the server certificate with the ca.crt and ca.key used during SDL,PGW,SDLA deployment.
+```
 openssl x509 -req -in server_pgwcitm.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server_pgwcitm.crt -days 3650 -sha256 -extfile server.ext
-Generate the certificate request file for client certificate.
-5.
+```
+5.Generate the certificate request file for client certificate.
 openssl req -out client_pgwclient.csr -new -newkey rsa:2048 -keyout client_pgwclient.key -subj "/CN=pgwclient.qd4ls.com/OU=CNS/O=Nokia/L=Qingdao/ST=Shangdong/C=CN" -nodes
 Sign the client certificate with the ca.crt and ca.key used during SDL,PGW,SDLA deployment.
 6.
