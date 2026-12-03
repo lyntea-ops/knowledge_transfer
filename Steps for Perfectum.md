@@ -67,4 +67,4 @@ oc create secret generic tomcat-certs --from-file=3gpphssGui.keystore --from-fil
 },
 ```
 12.Modify the parameters in PGW GUI.
-
+![PGWGUI-1](./snapshot/pgwgui-1.png "Set Keystore password")
