@@ -68,3 +68,9 @@ oc create secret generic tomcat-certs --from-file=3gpphssGui.keystore --from-fil
 ```
 12.Modify the parameters in PGW GUI.
 ![PGWGUI-1](./snapshot/pgwgui-1.png "Set Keystore password")
+![PGWGUI-2](./snapshot/pgwgui-2.png "Set Certificate Alias and privatekey password")
+![PGWGUI-3](./snapshot/pgwgui-3.png "Set Soap Endpoints")
+13.Provision the root certificate and client certificate keystore file into SoapUI software.
+![Soapui-1](./snapshot/soapui-1.png "Set the Truststores")
+![Soapui-2](./snapshot/soapui-2.png "Set the Keystores")
+![Soapui-3](./snapshot/soapui-3.png "Set the Request Properties.")
